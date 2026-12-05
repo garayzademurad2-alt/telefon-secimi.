@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101b35">
+<title>Telefon AI — Şəxsi telefon seçimi</title>
+<style>
+:root{--navy:#101b35;--blue:#2563eb;--bg:#f3f6fb;--ink:#172033;--muted:#667085;--line:#e5eaf2}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink)}
+header{background:linear-gradient(135deg,#101b35,#1e3a70);color:white;padding:28px 18px 34px}
+.wrap{max-width:760px;margin:auto}.brand{font-weight:800;letter-spacing:.3px;font-size:18px}.hero{font-size:clamp(27px,6vw,40px);line-height:1.1;margin:24px 0 10px}.sub{color:#d5e2f8;line-height:1.5}
+main{max-width:760px;margin:-18px auto 40px;padding:0 14px}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 8px 28px #14264b12}
+label{display:block;font-weight:700;margin-bottom:8px}.money{display:flex;align-items:center;border:1px solid #d8e0ec;border-radius:12px;padding:0 13px;margin-bottom:14px}.money input{width:100%;border:0;outline:0;font-size:25px;font-weight:750;padding:14px 4px;background:transparent;color:var(--navy)}.money span{font-weight:800;color:#64748b}
+select,button{font:inherit}select{width:100%;padding:12px;border:1px solid #d8e0ec;border-radius:11px;background:white;margin-bottom:14px}
+button{width:100%;border:0;border-radius:12px;padding:14px;background:var(--blue);color:white;font-weight:750;cursor:pointer}button:hover{filter:brightness(.96)}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:22px 2px 12px}.toolbar h2{font-size:19px;margin:0}.count{font-size:13px;color:#1d4ed8;background:#eaf1ff;padding:6px 10px;border-radius:99px}
+.card{background:white;border:1px solid var(--line);border-radius:15px;padding:16px;margin:10px 0}.cardtop{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.name{font-weight:800;font-size:17px}.price{font-size:22px;font-weight:850;color:#15803d;white-space:nowrap}.desc{color:var(--muted);font-size:14px;margin:8px 0 12px}.tag{display:inline-block;background:#f0f4fa;color:#45536b;border-radius:99px;padding:5px 9px;font-size:12px}
+.note{font-size:12px;line-height:1.5;color:#7b8495;margin-top:18px}.empty{text-align:center;padding:28px;color:var(--muted);background:white;border:1px dashed #ccd5e3;border-radius:14px}
+footer{text-align:center;color:#8791a2;font-size:12px;padding:0 15px 25px}
+@media(min-width:600px){main{padding:0 20px}.panel{padding:24px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand">📱 Telefon AI <span style="font-size:11px;background:#ffffff20;padding:5px 8px;border-radius:20px;margin-left:8px">ŞƏXSİ</span></div>
+  <h1 class="hero">Büdcənə uyğun ən yaxşı telefonu tap!</h1>
+  <div class="sub">Büdcəni manatla yaz, sənə uyğun telefon seçimlərinə bax.</div>
+</div></header>
+<main>
+  <section class="panel">
+    <label for="budget">Büdcən nə qədərdir?</label>
+    <div class="money"><input id="budget" type="number" min="1" step="1" value="600" inputmode="decimal"><span>₼</span></div>
+    <label for="brand">Telefon markası</label>
+    <select id="brand">
+      <option value="all">Bütün markalar</option><option value="Samsung">Samsung</option>
+      <option value="Xiaomi">Xiaomi</option><option value="POCO">POCO</option><option value="Apple">Apple</option>
+    </select>
+    <button id="find">Mənə uyğun telefonları göstər</button>
+  </section>
+  <div class="toolbar"><h2>Sənin üçün seçimlər</h2><span class="count" id="count">0 nəticə</span></div>
+  <section id="results" aria-live="polite"></section>
+  <p class="note">Qeyd: Göstərilən telefonlar və qiymətlər nümunə məlumatlardır, real mağaza təklifləri deyil. Almazdan əvvəl Azərbaycandakı mağazalarda cari qiyməti, zəmanəti və mövcudluğu yoxla. Bu sayt məlumatları internetdən avtomatik yeniləmir.</p>
+</main>
+<footer>Telefon AI · Şəxsi istifadə üçün cihazda saxlanılan sayt</footer>
+<script>
+const phones=[
+{name:"Samsung Galaxy A07",brand:"Samsung",price:289,desc:"Gündəlik istifadə üçün sərfəli seçim.",tag:"Büdcə seçimi"},
+{name:"Xiaomi Redmi 15C",brand:"Xiaomi",price:320,desc:"Böyük batareya və gündəlik istifadə.",tag:"Batareya"},
+{name:"Samsung Galaxy A08",brand:"Samsung",price:380,desc:"Sadə və rahat Android təcrübəsi.",tag:"Gündəlik istifadə"},
+{name:"Xiaomi Redmi Note 15",brand:"Xiaomi",price:530,desc:"Ekran və performans balansı.",tag:"Qiymət / keyfiyyət"},
+{name:"Xiaomi Redmi Note 15 Pro",brand:"Xiaomi",price:670,desc:"Daha güclü kamera və performans.",tag:"Kamera"},
+{name:"POCO X8 Pro",brand:"POCO",price:910,desc:"Oyun və sürətli performans üçün seçim.",tag:"Oyun"},
+{name:"Samsung Galaxy A57",brand:"Samsung",price:1100,desc:"Orta seqment üçün universal seçim.",tag:"Universal"},
+{name:"Apple iPhone 17",brand:"Apple",price:2500,desc:"iOS təcrübəsi və güclü performans.",tag:"iPhone"}
+];
+const budget=document.getElementById('budget'),brand=document.getElementById('brand'),results=document.getElementById('results'),count=document.getElementById('count');
+function render(){
+ const amount=Number(budget.value),chosen=brand.value;
+ const matches=phones.filter(p=>amount>0&&p.price<=amount&&(chosen==='all'||p.brand===chosen)).sort((a,b)=>b.price-a.price);
+ count.textContent=matches.length+' nəticə';
+ if(!matches.length){results.innerHTML='<div class="empty">Bu büdcəyə uyğun nümunə telefon tapılmadı.<br> Büdcəni artırıb yenidən yoxla.</div>';return}
+ results.innerHTML=matches.map((p,i)=>`<article class="card"><div class="cardtop"><div class="name">${p.name}</div><div class="price">${p.price.toLocaleString('az-AZ')} ₼</div></div><div class="desc">${p.desc}</div><span class="tag">${p.tag}</span></article>`).join('');
+}
+document.getElementById('find').addEventListener('click',render);budget.addEventListener('input',render);brand.addEventListener('change',render);render();
+</script>
+</body></html>
